@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-035615-E52B-WeinsteinLucasNumberFareySum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following identity hold for every integer $i>1$?\n\n$$\n\\Pi\\bigl(m_F(f_i+f_{i+2})\\bigr)=\n\\Pi\\bigl(m_F(f_i)\\bigr)\\oplus\\Pi\\bigl(m_F(f_{i+2})\\bigr).\n$$",
+          "title": "Weinstein’s Farey sum conjecture for Lucas numbers",
+          "value": "The identity would determine the rational factor of the least integer with a given Lucas number of Fibonacci partitions from the factors attached to two Fibonacci numbers."
+        },
+        "zh": {
+          "statement": "对每个整数 $i>1$，下列等式是否成立？\n\n$$\n\\Pi\\bigl(m_F(f_i+f_{i+2})\\bigr)=\n\\Pi\\bigl(m_F(f_i)\\bigr)\\oplus\\Pi\\bigl(m_F(f_{i+2})\\bigr).\n$$",
+          "title": "Weinstein 关于卢卡斯数的法里和猜想",
+          "value": "这一恒等式可用两个斐波那契数所对应的有理因子，确定恰有给定卢卡斯数种斐波那契分拆的最小正整数所对应的有理因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "F. V. Weinstein"
+        ],
+        "locator": "Section Eight, Remark Eight dot Two, the Farey sum assertion introduced by Moreover.",
+        "path": "README.md",
+        "prior_credit": "F. V. Weinstein posed the Farey sum identity in the cited revision and established that the two inputs attached to Fibonacci numbers each have a single rational factor.",
+        "revision": "5ada3a18415aac39fdff37f8c87e61f8bed3d50c",
+        "sha256": "97462b6641ff56e7a29b3700f8a51fd372899d739c7fd38cfb0b178ff6215934"
+      },
+      "state": "preparing",
+      "target_digest": "ad6b72cb34cd3cf898d58bccf6f971d7379cf2743f83a20946d2790c9f960a68"
+    }
+  }
 }
