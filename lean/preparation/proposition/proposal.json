@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f_0=f_1=1$ and $f_{j+2}=f_{j+1}+f_j$ for every integer $j\\ge 0$. For each positive integer $n$, let $F(n)$ count the finite sets of positive indices whose Fibonacci weights sum to $n$. For an integer $k\\ge 2$, put",
+      "id": "fibonacci-partitions",
+      "lean_fragment": "  let f (j : ℕ) : ℕ := Nat.fib (j + 1)\n  let partitionCount (n : ℕ) : ℕ :=\n    Nat.card {s : Finset ℕ // (∀ j ∈ s, 0 < j) ∧ (∑ j ∈ s, f j) = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f_0=f_1=1$ and $f_{j+2}=f_{j+1}+f_j$ for every integer $j\\ge 0$. For each positive integer $n$, let $F(n)$ count the finite sets of positive indices whose Fibonacci weights sum to $n$. For an integer $k\\ge 2$, put\n$$\nm_F(k)=\\min\\{n\\in\\mathbb Z_{>0}:F(n)=k\\}.\n$$",
+      "id": "least-positive-integer",
+      "lean_fragment": "  let isMinimumWithCount (k n : ℕ) : Prop :=\n    IsLeast {m : ℕ | 0 < m ∧ partitionCount m = k} n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write the unique Zeckendorf expansion of $n$ as\n$$\nn=\\sum_{j=1}^{h}f_{z_j},\\qquad h\\ge 1,\\quad z_1\\ge 1,\\quad z_{j+1}-z_j\\ge 2\\quad(1\\le j<h).\n$$\nSet $a_1=\\lfloor(z_1-1)/2\\rfloor+1$ and $a_j=\\lfloor(z_j-z_{j-1})/2\\rfloor+1$ for $2\\le j\\le h$. Split the list of coefficients between $a_j$ and $a_{j+1}$ exactly when $z_j$ and $z_{j+1}$ have different parity. For each resulting block $(b_1,\\ldots,b_\\ell)$, define its rational value by",
+      "id": "one-zeckendorf-block",
+      "lean_fragment": "  let piEqualsRational (n : ℕ) (r : ℚ) : Prop :=\n    ∃ (first : ℕ) (halfGaps : List ℕ),\n      let indexAndSum := halfGaps.foldl\n        (fun (state : ℕ × ℕ) (gap : ℕ) =>\n          let nextIndex := state.1 + 2 * gap\n          (nextIndex, state.2 + f nextIndex))\n        (first, f first)\n      let coefficients := ((first - 1) / 2 + 1) :: halfGaps.map (fun gap => gap + 1)\n      let value := coefficients.foldr (fun (a : ℕ) (tail : ℚ) => 1 / ((a : ℚ) - tail)) 0\n      0 < first ∧ (∀ gap ∈ halfGaps, 0 < gap) ∧ indexAndSum.2 = n ∧ value = r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a_1=\\lfloor(z_1-1)/2\\rfloor+1$ and $a_j=\\lfloor(z_j-z_{j-1})/2\\rfloor+1$ for $2\\le j\\le h$. Split the list of coefficients between $a_j$ and $a_{j+1}$ exactly when $z_j$ and $z_{j+1}$ have different parity. For each resulting block $(b_1,\\ldots,b_\\ell)$, define its rational value by\n$$\nr_0=0,\\qquad r_t=\\frac{1}{b_{\\ell+1-t}-r_{t-1}}\\quad(1\\le t\\le\\ell),\\qquad\n\\pi(b_1,\\ldots,b_\\ell)=r_\\ell.\n$$\nLet $\\Pi(n)$ be the ordered list of these rational values. Identify a rational number with a list of length one. For reduced fractions $a/b$ and $c/d$ with positive denominators, define their Farey sum by",
+      "id": "continued-fraction-value",
+      "lean_fragment": "      let coefficients := ((first - 1) / 2 + 1) :: halfGaps.map (fun gap => gap + 1)\n      let value := coefficients.foldr (fun (a : ℕ) (tail : ℚ) => 1 / ((a : ℚ) - tail)) 0\n      0 < first ∧ (∀ gap ∈ halfGaps, 0 < gap) ∧ indexAndSum.2 = n ∧ value = r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Pi(n)$ be the ordered list of these rational values. Identify a rational number with a list of length one. For reduced fractions $a/b$ and $c/d$ with positive denominators, define their Farey sum by\n$$\n\\frac{a}{b}\\oplus\\frac{c}{d}=\\frac{a+c}{b+d}.\n$$",
+      "id": "farey-sum",
+      "lean_fragment": "  let fareySum (a b : ℚ) : ℚ :=\n    ((a.num + b.num : ℤ) : ℚ) / ((a.den + b.den : ℕ) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $j\\ge 2$, $\\Pi(m_F(f_j))$ has length one, so the two inputs to the Farey sum below are rational numbers.",
+      "id": "fibonacci-inputs",
+      "lean_fragment": "    let leftCount := f i\n    let rightCount := f (i + 2)\n    ∃ (leftMinimum rightMinimum lucasMinimum : ℕ) (leftValue rightValue : ℚ),\n      isMinimumWithCount leftCount leftMinimum ∧\n      isMinimumWithCount rightCount rightMinimum ∧\n      isMinimumWithCount (leftCount + rightCount) lucasMinimum ∧\n      piEqualsRational leftMinimum leftValue ∧\n      piEqualsRational rightMinimum rightValue ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following identity hold for every integer $i>1$?\n\n$$\n\\Pi\\bigl(m_F(f_i+f_{i+2})\\bigr)=\n\\Pi\\bigl(m_F(f_i)\\bigr)\\oplus\\Pi\\bigl(m_F(f_{i+2})\\bigr).\n$$",
+      "id": "lucas-identity",
+      "lean_fragment": "  ∀ i : ℕ, 1 < i →\n    let leftCount := f i\n    let rightCount := f (i + 2)\n    ∃ (leftMinimum rightMinimum lucasMinimum : ℕ) (leftValue rightValue : ℚ),\n      isMinimumWithCount leftCount leftMinimum ∧\n      isMinimumWithCount rightCount rightMinimum ∧\n      isMinimumWithCount (leftCount + rightCount) lucasMinimum ∧\n      piEqualsRational leftMinimum leftValue ∧\n      piEqualsRational rightMinimum rightValue ∧\n      piEqualsRational lucasMinimum (fareySum leftValue rightValue)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ada3a18415aac39fdff37f8c87e61f8bed3d50c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the partition count by finite sets of indices and specifies the three least positive integers. It requires the rational factor for the Lucas count to be the Farey sum of the factors for the two Fibonacci counts.",
+      "credit": "F. V. Weinstein posed the equality in Remark Eight dot Two of the cited arXiv revision and established that both Fibonacci inputs have one rational factor. The remark cites Hardy and Wright for the Farey sum.",
+      "motivation": "The conjecture would determine the single rational factor attached to the least positive integer with a prescribed Lucas number of Fibonacci partitions. It predicts the factor from the two corresponding Fibonacci counts.",
+      "statement": "Does the following identity hold for every integer $i>1$?\n\n$$\n\\Pi\\bigl(m_F(f_i+f_{i+2})\\bigr)=\n\\Pi\\bigl(m_F(f_i)\\bigr)\\oplus\\Pi\\bigl(m_F(f_{i+2})\\bigr).\n$$",
+      "title": "Weinstein’s Farey sum conjecture for Lucas numbers"
+    },
+    "zh": {
+      "contribution": "形式命题用有限下标集合定义分拆计数，并要求三个最小正整数分别达到对应的计数。卢卡斯数对应的单个有理因子须等于两个斐波那契数对应因子的法里和。",
+      "credit": "韦恩斯坦在所引预印本的备注八点二中提出这条等式，并已证明两个斐波那契输入各有一个有理因子。原备注引用哈代和赖特说明法里和。",
+      "motivation": "这条猜想旨在确定恰有给定卢卡斯数种斐波那契分拆的最小正整数所对应的单个有理因子。它用组成该卢卡斯数的两个斐波那契数所对应的因子给出这个值。",
+      "statement": "对每个整数 $i>1$，下列等式是否成立？\n\n$$\n\\Pi\\bigl(m_F(f_i+f_{i+2})\\bigr)=\n\\Pi\\bigl(m_F(f_i)\\bigr)\\oplus\\Pi\\bigl(m_F(f_{i+2})\\bigr).\n$$",
+      "title": "Weinstein 关于卢卡斯数的法里和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-035615-E52B-WeinsteinLucasNumberFareySum",
+  "review_scope": {
+    "boundary_cases": "The minimum admitted index is two. Empty half-gap lists model singleton expansions and all subsequent coefficients are at least two.",
+    "correspondence": {
+      "conclusion": "The minimum for the Lucas count has a single rational factor, equal to the mediant of the rational factors at the two Fibonacci-count minima.",
+      "correspondence": "The shifted recurrence, subtype cardinalities, least-element predicates, positive half-gap witnesses, right fold and normalized rational mediant implement the definitions used in the assertion.",
+      "definitions": "Fibonacci weights start with two ones. The count uses distinct positive indices. A least positive solution and the rational value of its one-block Zeckendorf expansion provide the objects in the equality.",
+      "hypotheses": "The index is an integer strictly greater than one. The results for the two Fibonacci counts supply their single factors across this range.",
+      "reviewer": "site-review-Nm6OD3zpP62sqVcjz8h-x6rmrGbWxomZc0GOoVLbdeM",
+      "scope": "The target concerns the assertion introduced by Moreover. It includes the singleton consequence for the Lucas count and requires its specified rational value.",
+      "source_statement": "The second assertion of Weinstein’s Remark Eight dot Two asks for a Farey-sum identity for the least solution attached to every Lucas count in the stated index range."
+    },
+    "dependencies": "The statement uses Section One, the Zeckendorf and coefficient definitions in Section Two, Lemma Three dot Two and Proposition Three dot Three, and Definition Eight dot One with the ensuing Fibonacci examples.",
+    "domains": "The strict index bound identifies the paper’s integer range with the Lean natural-number range. The integers being partitioned are positive and every rational value is in the rational number field.",
+    "nonvacuity": "Each count above one has a positive witness from Section Three. The paper’s table also presents values for all three counts at the first admitted index.",
+    "preparer": "site-publication-5ada3a18415aac39fdff37f8c87e61f8bed3d50c",
+    "reviewer": "site-review-Nm6OD3zpP62sqVcjz8h-x6rmrGbWxomZc0GOoVLbdeM",
+    "source_sha256": "97462b6641ff56e7a29b3700f8a51fd372899d739c7fd38cfb0b178ff6215934",
+    "target_digest": "ad6b72cb34cd3cf898d58bccf6f971d7379cf2743f83a20946d2790c9f960a68"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "F. V. Weinstein"
+    ],
+    "locator": "Section Eight, Remark Eight dot Two, the Farey sum assertion introduced by Moreover.",
+    "path": "README.md",
+    "prior_credit": "F. V. Weinstein posed the Farey sum identity in the cited revision and established that the two inputs attached to Fibonacci numbers each have a single rational factor.",
+    "revision": "5ada3a18415aac39fdff37f8c87e61f8bed3d50c",
+    "sha256": "97462b6641ff56e7a29b3700f8a51fd372899d739c7fd38cfb0b178ff6215934"
+  },
+  "source_digest": "97462b6641ff56e7a29b3700f8a51fd372899d739c7fd38cfb0b178ff6215934",
+  "sources": {
+    "README.md": {
+      "sha256": "97462b6641ff56e7a29b3700f8a51fd372899d739c7fd38cfb0b178ff6215934"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let f (j : ℕ) : ℕ := Nat.fib (j + 1)\n  let partitionCount (n : ℕ) : ℕ :=\n    Nat.card {s : Finset ℕ // (∀ j ∈ s, 0 < j) ∧ (∑ j ∈ s, f j) = n}\n  let isMinimumWithCount (k n : ℕ) : Prop :=\n    IsLeast {m : ℕ | 0 < m ∧ partitionCount m = k} n\n  let piEqualsRational (n : ℕ) (r : ℚ) : Prop :=\n    ∃ (first : ℕ) (halfGaps : List ℕ),\n      let indexAndSum := halfGaps.foldl\n        (fun (state : ℕ × ℕ) (gap : ℕ) =>\n          let nextIndex := state.1 + 2 * gap\n          (nextIndex, state.2 + f nextIndex))\n        (first, f first)\n      let coefficients := ((first - 1) / 2 + 1) :: halfGaps.map (fun gap => gap + 1)\n      let value := coefficients.foldr (fun (a : ℕ) (tail : ℚ) => 1 / ((a : ℚ) - tail)) 0\n      0 < first ∧ (∀ gap ∈ halfGaps, 0 < gap) ∧ indexAndSum.2 = n ∧ value = r\n  let fareySum (a b : ℚ) : ℚ :=\n    ((a.num + b.num : ℤ) : ℚ) / ((a.den + b.den : ℕ) : ℚ)\n  ∀ i : ℕ, 1 < i →\n    let leftCount := f i\n    let rightCount := f (i + 2)\n    ∃ (leftMinimum rightMinimum lucasMinimum : ℕ) (leftValue rightValue : ℚ),\n      isMinimumWithCount leftCount leftMinimum ∧\n      isMinimumWithCount rightCount rightMinimum ∧\n      isMinimumWithCount (leftCount + rightCount) lucasMinimum ∧\n      piEqualsRational leftMinimum leftValue ∧\n      piEqualsRational rightMinimum rightValue ∧\n      piEqualsRational lucasMinimum (fareySum leftValue rightValue)\n",
+    "state": "preparing",
+    "target_digest": "ad6b72cb34cd3cf898d58bccf6f971d7379cf2743f83a20946d2790c9f960a68"
+  },
+  "target_id": "proposition"
+}
