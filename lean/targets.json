@@ -24,6 +24,30 @@
           "value": "这一恒等式可用两个斐波那契数所对应的有理因子，确定恰有给定卢卡斯数种斐波那契分拆的最小正整数所对应的有理因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum admitted index is two. Empty half-gap lists model singleton expansions and all subsequent coefficients are at least two.",
+        "correspondence": {
+          "conclusion": "The minimum for the Lucas count has a single rational factor, equal to the mediant of the rational factors at the two Fibonacci-count minima.",
+          "correspondence": "The shifted recurrence, subtype cardinalities, least-element predicates, positive half-gap witnesses, right fold and normalized rational mediant implement the definitions used in the assertion.",
+          "definitions": "Fibonacci weights start with two ones. The count uses distinct positive indices. A least positive solution and the rational value of its one-block Zeckendorf expansion provide the objects in the equality.",
+          "hypotheses": "The index is an integer strictly greater than one. The results for the two Fibonacci counts supply their single factors across this range.",
+          "reviewer": "site-review-Nm6OD3zpP62sqVcjz8h-x6rmrGbWxomZc0GOoVLbdeM",
+          "scope": "The target concerns the assertion introduced by Moreover. It includes the singleton consequence for the Lucas count and requires its specified rational value.",
+          "source_statement": "The second assertion of Weinstein’s Remark Eight dot Two asks for a Farey-sum identity for the least solution attached to every Lucas count in the stated index range."
+        },
+        "dependencies": "The statement uses Section One, the Zeckendorf and coefficient definitions in Section Two, Lemma Three dot Two and Proposition Three dot Three, and Definition Eight dot One with the ensuing Fibonacci examples.",
+        "domains": "The strict index bound identifies the paper’s integer range with the Lean natural-number range. The integers being partitioned are positive and every rational value is in the rational number field.",
+        "evidence": {
+          "audit_sha256": "ca3002f2aebb8347ae9f18fb9de4d78d3c8c66f14d2d08ac895e4f94829fdb94",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31d4c6a7bbc5e4384258d195c90fc85c086e3e3d820a22ab8f959c8212660aad"
+        },
+        "nonvacuity": "Each count above one has a positive witness from Section Three. The paper’s table also presents values for all three counts at the first admitted index.",
+        "preparer": "site-publication-5ada3a18415aac39fdff37f8c87e61f8bed3d50c",
+        "reviewer": "site-review-Nm6OD3zpP62sqVcjz8h-x6rmrGbWxomZc0GOoVLbdeM",
+        "source_sha256": "97462b6641ff56e7a29b3700f8a51fd372899d739c7fd38cfb0b178ff6215934",
+        "target_digest": "ad6b72cb34cd3cf898d58bccf6f971d7379cf2743f83a20946d2790c9f960a68"
+      },
       "source": {
         "authors": [
           "F. V. Weinstein"
@@ -34,7 +58,7 @@
         "revision": "5ada3a18415aac39fdff37f8c87e61f8bed3d50c",
         "sha256": "97462b6641ff56e7a29b3700f8a51fd372899d739c7fd38cfb0b178ff6215934"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ad6b72cb34cd3cf898d58bccf6f971d7379cf2743f83a20946d2790c9f960a68"
     }
   }

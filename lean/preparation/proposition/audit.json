@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is excluded despite its weight being one. Index one, whose weight is also one, is allowed once per partition.",
+      "clause": "fibonacci-partitions",
+      "conclusion": "The subtype retains exactly the sets whose Fibonacci weights sum to the required integer. Its cardinality gives the total number of partitions, irrespective of their lengths.",
+      "definitions": "Weinstein starts the Fibonacci sequence with two ones. Shifting the standard Fibonacci index by one gives precisely those initial values and the same recurrence.",
+      "dependencies": "This clause uses the recurrence and counting convention in Section One and the identification of Fibonacci partitions with index partitions in Definition Two dot Seven.",
+      "hypotheses": "Strictly increasing positive indices in the source correspond to finite sets of positive natural numbers with their canonical increasing ordering.",
+      "nonvacuity": "For a fixed positive integer the possible indices are bounded by that integer, since each weight is positive and at least its index. The set being counted is finite.",
+      "quantifiers": "For each positive integer being partitioned, the count ranges over all finite sets of positive indices.",
+      "scope_and_credit": "The underlying sequence and partition count are the definitions used by Weinstein in the cited arXiv revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All three counts are at least two for the minimum admitted index. The restriction to positive solutions excludes the integer zero.",
+      "clause": "least-positive-integer",
+      "conclusion": "The named integer both attains the specified count and is at most every positive integer attaining that count.",
+      "definitions": "The least element predicate expresses membership in the positive count fiber and comparison with every member of the same fiber.",
+      "dependencies": "The positive domain comes from Section One and the minimum comes from Definition Eight dot One. Existence uses the witness in Section Three.",
+      "hypotheses": "The positivity condition and the exact count equality define the fiber whose least element is required.",
+      "nonvacuity": "The example after Definition Three dot Six gives a Fibonacci number attaining each count above one. Well ordering gives an actual least element in every relevant fiber.",
+      "quantifiers": "Each of the three count values determines its own least positive integer over the full set of candidate integers.",
+      "scope_and_credit": "Weinstein takes the minimum over all positive solutions. He defines primitivity using the Zeckendorf expansion of the resulting minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty half-gap list is the valid single-index case. Both odd and even initial indices are available, and the positivity test excludes an empty expansion.",
+      "clause": "one-zeckendorf-block",
+      "conclusion": "By uniqueness of the Zeckendorf expansion, such a witness exists exactly for the one-block case, with its rational value fixed by the coefficients.",
+      "definitions": "Summing the weights at the initial index and its successive increments by twice each half gap encodes a Zeckendorf expansion with just one parity block.",
+      "dependencies": "Definitions Two dot Three through Two dot Six give the parity blocks and coefficients. Definitions Two dot Eight and Two dot Nine and the following uniqueness discussion identify the expansion.",
+      "hypotheses": "A positive first index and positive half gaps ensure all indices are positive, strictly increasing, separated by at least two and of the same parity.",
+      "nonvacuity": "Every nonempty Zeckendorf expansion using a single parity reconstructs its witness by taking its first index and dividing each successive gap by two.",
+      "quantifiers": "For a given positive integer and rational value the witness ranges over a positive first index and a finite list of positive half gaps.",
+      "scope_and_credit": "The existential relation represents the one-letter instances of Weinstein’s ordered word. Those are the only instances needed for this equality with a single rational.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton coefficient yields its reciprocal directly. Later coefficients at the lower bound of two still produce tails below one.",
+      "clause": "continued-fraction-value",
+      "conclusion": "The right fold applies the reciprocal of the coefficient minus the tail at each step. The resulting rational is the negative continued fraction of Equation Ten.",
+      "definitions": "For the first coefficient, subtract one from the first index, divide by two, take the floor and add one. Every later coefficient is one plus the corresponding half gap.",
+      "dependencies": "Definition Two dot Five fixes the coefficients. Lemma Three dot Two and Equation Ten give the minus sign, evaluation order and irreducible rational value.",
+      "hypotheses": "The first coefficient is at least one and every later coefficient is at least two. Internal tails lie in the interval from zero inclusive to one exclusive before the first coefficient is applied.",
+      "nonvacuity": "Starting at the empty tail with value zero and using the coefficient bounds ensures strictly positive denominators throughout the fold.",
+      "quantifiers": "The continued fraction uses the entire nonempty coefficient list of the witness at each of the three minima.",
+      "scope_and_credit": "Weinstein supplies the coefficient rules and the ordered rational factor map. The Lean fold is an expression of that same map on a single block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both denominators are positive, so their sum is positive. Rational normalization also handles a mediant presented by an unreduced fraction.",
+      "clause": "farey-sum",
+      "conclusion": "The operation gives the mediant as a rational number, with the output understood up to ordinary rational equality.",
+      "definitions": "The numerator is the sum of the numerators of the reduced inputs. The denominator is the sum of their positive denominators.",
+      "dependencies": "Remark Eight dot Two calls the symbol the Farey sum and refers to Hardy and Wright. Lean’s canonical rational numerator and denominator give the same operation.",
+      "hypotheses": "Canonical rational representations supply reduced numerators and positive denominators for both inputs.",
+      "nonvacuity": "The paragraph following Definition Eight dot One guarantees a single rational factor at both input minima in the entire index range.",
+      "quantifiers": "The operation applies once to the rational values belonging to the two Fibonacci-count minima.",
+      "scope_and_credit": "Hardy and Wright are the reference for the operation. The conjectured application to the two Fibonacci-count minima is Weinstein’s.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest conjecture index gives input counts two and five. Their minima are three and twenty-four, with factors one half and three fifths.",
+      "clause": "fibonacci-inputs",
+      "conclusion": "The existential input values in Lean are required to be the values at their respective minima, so the mediant uses those fixed inputs.",
+      "definitions": "For each of the two counts the least positive integer is paired with the unique rational value of its one-block Zeckendorf expansion.",
+      "dependencies": "The two minimum predicates use Definition Eight dot One. The one-letter conclusion for Fibonacci inputs comes from the immediately following paragraph.",
+      "hypotheses": "The inequality on the conjecture index places both the index itself and its increment by two in the range established by Weinstein.",
+      "nonvacuity": "Corollary Six dot Four and the paragraph after Definition Eight dot One supply the minima and their single factors for every applicable Fibonacci index.",
+      "quantifiers": "The source supplies a single rational factor for every Fibonacci count with index at least two, including the two indices used here.",
+      "scope_and_credit": "The two input evaluations are prior results of Weinstein used to read the statement as a rational equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index two is included. Zero and one are outside the range, and the same equality is required for both parities throughout the range.",
+      "clause": "lucas-identity",
+      "conclusion": "The rational of the Lucas-count minimum must equal the mediant of the two Fibonacci-count values. Requiring a one-block witness also expresses the singleton value on the left.",
+      "definitions": "The count on the Lucas side is the sum of the Fibonacci weights at the index and at its increment by two. Its minimum is formed with respect to that summed count.",
+      "dependencies": "The full conjectural equality is in Remark Eight dot Two after Moreover. Its interpretation uses the positive minima, the one-letter rational factors and the Farey operation already specified.",
+      "hypotheses": "The sole index hypothesis is the strict lower bound. The Lucas-count minimum and its one-block value are required in the conclusion.",
+      "nonvacuity": "The paper’s table gives counts two, five and seven at minima three, twenty-four and fifty-eight, with factors one half, three fifths and four sevenths. This instantiates the actual boundary index.",
+      "quantifiers": "The conjecture is universal over integer indices strictly greater than one. Natural numbers satisfying the same inequality cover exactly that domain.",
+      "scope_and_credit": "The cited claim is Weinstein’s second assertion in Remark Eight dot Two. The nearby exact minimum is introduced as its consequence, and the triple-sum sentence is a distinct conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "31d4c6a7bbc5e4384258d195c90fc85c086e3e3d820a22ab8f959c8212660aad",
+  "repository": "lean4human/L4H-20261212-035615-E52B-WeinsteinLucasNumberFareySum",
+  "reviewer_operation": "site-review-Nm6OD3zpP62sqVcjz8h-x6rmrGbWxomZc0GOoVLbdeM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening lines of Remark Eight dot Two establish the strict index range and the Lucas count, then introduce the precise Farey-sum equality with Moreover. The frozen proposition requires that equality at every such index, including a single factor on the Lucas side and both previously established single factors on the input side. The three minima are genuine least positive solutions over all numbers with the required counts. The closed formula following Then expresses a consequence in the paper. The final sentence on triple sums and Conjecture Nine dot One have distinct statements.",
+  "source_digest": "97462b6641ff56e7a29b3700f8a51fd372899d739c7fd38cfb0b178ff6215934",
+  "target_id": "proposition"
+}
